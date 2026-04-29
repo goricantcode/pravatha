@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pravatha Sidekick</title>
+  <style>
+    body {
+      width: 320px;
+      padding: 16px;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f8fafc;
+      margin: 0;
+    }
+    .header {
+      display: flex;
+      items-center: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .logo {
+      width: 24px;
+      height: 24px;
+      background: #6366f1;
+      border-radius: 6px;
+    }
+    .title {
+      font-weight: bold;
+      color: #0f172a;
+      font-size: 16px;
+    }
+    .card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+      margin-bottom: 12px;
+      border: 1px solid #e2e8f0;
+    }
+    .status-badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-size: 10px;
+      font-weight: bold;
+      text-transform: uppercase;
+      background: #f1f5f9;
+      color: #64748b;
+    }
+    .status-active {
+      background: #dcfce7;
+      color: #166534;
+    }
+    .mic-btn {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: #6366f1;
+      border: none;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 20px auto;
+      cursor: pointer;
+      box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+      transition: all 0.2s;
+    }
+    .mic-btn:active {
+      transform: scale(0.9);
+    }
+    .mic-btn.recording {
+      background: #f43f5e;
+      animation: pulse 1.5s infinite;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4); }
+      70% { box-shadow: 0 0 0 15px rgba(244, 63, 94, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
+    }
+    .lang-select {
+      width: 100%;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+    .transcription {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.5;
+      max-height: 80px;
+      overflow-y: auto;
+    }
+    .footer {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo"></div>
+    <div class="title">Pravatha Sidekick</div>
+  </div>
+
+  <div class="card">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+      <span style="font-size: 12px; font-weight: 600; color: #475569;">Smart Mode</span>
+      <span id="context-badge" class="status-badge">Detecting...</span>
+    </div>
+    <select id="language" class="lang-select">
+      <option value="bhojpuri">Bhojpuri</option>
+      <option value="maithili">Maithili</option>
+      <option value="assamese">Assamese</option>
+    </select>
+  </div>
+
+  <button id="mic-btn" class="mic-btn">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>
+  </button>
+
+  <div id="result-card" class="card" style="display: none;">
+    <div class="transcription" id="transcription-text"></div>
+    <button id="inject-btn" style="width: 100%; margin-top: 8px; padding: 6px; background: #0f172a; color: white; border: none; border-radius: 6px; font-size: 12px; cursor: pointer;">
+      Inject into Page
+    </button>
+  </div>
+
+  <div class="footer">
+    <span>v1.0.0</span>
+    <span id="health-status">API: Offline</span>
+  </div>
+
+  <script src="../src/popup.js"></script>
+</body>
+</html>
