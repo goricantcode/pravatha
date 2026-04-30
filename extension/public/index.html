@@ -129,11 +129,22 @@
     </button>
   </div>
 
+  <div class="card" style="margin-top: 16px; border-style: dashed; border-color: #6366f1;">
+    <div style="font-size: 10px; font-weight: bold; color: #6366f1; text-transform: uppercase; margin-bottom: 8px;">Debug Actions (Quick Test)</div>
+    <div style="display: grid; grid-template-cols: 1fr 1fr; gap: 8px;">
+      <button class="debug-btn" data-cmd="NEW_TAB" style="padding: 6px; font-size: 11px; cursor: pointer; border: 1px solid #e2e8f0; border-radius: 6px; background: white;">Naya Tab</button>
+      <button class="debug-btn" data-cmd="SCROLL_DOWN" style="padding: 6px; font-size: 11px; cursor: pointer; border: 1px solid #e2e8f0; border-radius: 6px; background: white;">Scroll ↓</button>
+      <button class="debug-btn" data-cmd="OPEN_TWITTER" style="padding: 6px; font-size: 11px; cursor: pointer; border: 1px solid #e2e8f0; border-radius: 6px; background: white;">Twitter</button>
+      <button class="debug-btn" data-cmd="OPEN_GMAIL" style="padding: 6px; font-size: 11px; cursor: pointer; border: 1px solid #e2e8f0; border-radius: 6px; background: white;">Gmail</button>
+    </div>
+  </div>
+
   <div class="footer">
     <span>v1.0.0</span>
     <span id="health-status">API: Offline</span>
   </div>
 
+  <script src="/src/commands.js"></script>
   <script src="/src/popup.js"></script>
 </body>
 </html>

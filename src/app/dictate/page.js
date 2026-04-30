@@ -49,8 +49,18 @@ export default function DictatePage() {
       };
 
       mediaRecorder.onstop = async () => {
-        const audioBlob = new Blob(chunksRef.current, { type: 'audio/wav' });
-        handleTranscription(audioBlob);
+        const webmBlob = new Blob(chunksRef.current, { type: 'audio/webm' });
+        
+        // Use our new WAV converter!
+        try {
+          const { convertToWav } = await import('@/lib/audio');
+          const wavBlob = await convertToWav(webmBlob);
+          handleTranscription(wavBlob);
+        } catch (err) {
+          console.error("WAV Conversion Error:", err);
+          setError("Audio processing failed.");
+        }
+        
         stream.getTracks().forEach(track => track.stop());
       };
 
@@ -81,7 +91,9 @@ export default function DictatePage() {
         await saveHistory(data.transcription, language, 'dictation');
       }
     } catch (err) {
-      setError("Failed to transcribe. Ensure the backend is running.");
+      console.error("Full Transcription Error:", err);
+      const errMsg = err.response?.data?.error || err.message || "Unknown error";
+      setError(`Backend Error: ${errMsg}. Check if app.py is running on port 5000.`);
     } finally {
       setIsLoading(false);
     }

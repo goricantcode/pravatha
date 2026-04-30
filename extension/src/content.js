@@ -29,6 +29,17 @@ chrome.runtime.onMessage.addListener((request, sender, sendResponse) => {
         sendResponse({ context: getContext() });
     }
     
+    if (request.action === "EXECUTE_UI_COMMAND") {
+        const { command } = request;
+        if (command === "SCROLL_DOWN") {
+            window.scrollBy({ top: 500, behavior: 'smooth' });
+        }
+        if (command === "SCROLL_UP") {
+            window.scrollBy({ top: -500, behavior: 'smooth' });
+        }
+        sendResponse({ status: "success" });
+    }
+
     if (request.action === "INJECT_TEXT") {
         injectTextIntoActiveField(request.text);
         sendResponse({ status: "success" });

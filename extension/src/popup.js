@@ -100,6 +100,19 @@ async function convertToWav(blob) {
 
 function audioBufferToWav(buffer) {
     const numOfChan = buffer.numberOfChannels;
+    
+    // NEW: Normalize the buffer to the maximum peak before encoding
+    for (let channel = 0; channel < numOfChan; channel++) {
+        const data = buffer.getChannelData(channel);
+        let max = 0;
+        for (let i = 0; i < data.length; i++) {
+            if (Math.abs(data[i]) > max) max = Math.abs(data[i]);
+        }
+        if (max > 0) {
+            for (let i = 0; i < data.length; i++) data[i] = data[i] / max;
+        }
+    }
+
     const length = buffer.length * numOfChan * 2 + 44;
     const outBuffer = new ArrayBuffer(length);
     const view = new DataView(outBuffer);
@@ -160,7 +173,9 @@ async function processAudio(blob) {
         const data = await response.json();
         
         if (response.ok && data.transcription) {
-            showResult(data.transcription);
+            // Use Gemini's detected command if available, otherwise fallback to local detection
+            const serverCommand = data.command;
+            showResult(data.transcription, serverCommand);
         } else {
             alert("Transcription failed: " + (data.error || "Unknown error"));
         }
@@ -171,9 +186,36 @@ async function processAudio(blob) {
     }
 }
 
-function showResult(text) {
+function showResult(text, serverCommand = null) {
+    // If Gemini detected a command, use it. Otherwise, use local fuzzy matching.
+    const command = serverCommand || detectCommand(text);
+    
+    if (command) {
+        contextBadge.textContent = "Command!";
+        contextBadge.classList.add('status-active');
+        transcriptionText.innerHTML = `<span style="color: #6366f1; font-weight: bold;">[Action]</span> ${text}`;
+        executeVoiceCommand(command);
+    } else {
+        transcriptionText.textContent = text;
+    }
     resultCard.style.display = "block";
-    transcriptionText.textContent = text;
+}
+
+function executeVoiceCommand(command) {
+    if (["SCROLL_DOWN", "SCROLL_UP"].includes(command)) {
+        // UI Level Commands
+        chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
+            if (tabs[0] && tabs[0].url.startsWith('http')) {
+                chrome.tabs.sendMessage(tabs[0].id, { action: "EXECUTE_UI_COMMAND", command: command });
+            }
+        });
+    } else {
+        // Browser Level Commands
+        chrome.runtime.sendMessage({ action: "EXECUTE_COMMAND", command: command });
+    }
+    
+    // Auto-hide popup after 1s for seamless command feel
+    setTimeout(() => window.close(), 1000);
 }
 
 injectBtn.addEventListener('click', () => {
@@ -186,5 +228,14 @@ injectBtn.addEventListener('click', () => {
                 }
             });
         }
+    });
+});
+
+// 6. Debug / Quick Test Buttons
+document.querySelectorAll('.debug-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+        const cmd = btn.getAttribute('data-cmd');
+        console.log("Debug Trigger:", cmd);
+        executeVoiceCommand(cmd);
     });
 });
