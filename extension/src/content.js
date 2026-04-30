@@ -1,5 +1,5 @@
-// Pravatha Sidekick Content Script
-console.log("Pravatha Sidekick is active and watching...");
+// Pravatha Content Script
+console.log("Pravatha is active and watching...");
 
 // 1. Detect Screen Context
 function getContext() {

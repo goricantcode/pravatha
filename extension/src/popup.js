@@ -1,4 +1,4 @@
-// Pravatha Sidekick Popup Logic - Upgraded with Browser-Side WAV Conversion
+// Pravatha Popup Logic - Upgraded with Browser-Side WAV Conversion
 const API_URL = "http://localhost:5000/transcribe";
 
 const micBtn = document.getElementById('mic-btn');
